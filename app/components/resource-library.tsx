@@ -13,6 +13,7 @@ type ResourceItem = {
   description: { en: string; fr: string };
   href: string;
   download?: boolean;
+  formats?: Array<"pdf" | "docx" | "xlsx">;
 };
 
 export const resourceData: ResourceItem[] = [
@@ -42,6 +43,7 @@ export const resourceData: ResourceItem[] = [
   { id: "hotel-daily-brief", type: { en: "Daily brief", fr: "Brief quotidien" }, department: { en: "Hotel management", fr: "Management hôtelier" }, course: { en: "Hotel Management", fr: "Management hôtelier" }, title: { en: "Daily hotel management brief", fr: "Brief quotidien de management hôtelier" }, description: { en: "Align departments around today’s arrivals, departures, service risks, people, commercial priorities and follow-up.", fr: "Alignez les services sur les arrivées, départs, risques de service, équipes, priorités commerciales et suivi du jour." }, href: "/resources/hotel-management-daily-brief-" },
   { id: "restaurant-plan", type: { en: "Operating plan", fr: "Plan d’exploitation" }, department: { en: "Restaurant", fr: "Restauration" }, course: { en: "Restaurant Management", fr: "Management de la restauration" }, title: { en: "Restaurant management operating plan", fr: "Plan d’exploitation restaurant" }, description: { en: "Connect concept, menu, kitchen, service, safety, people, guest experience, revenue and contribution.", fr: "Reliez concept, carte, cuisine, service, sécurité, équipes, expérience client, revenu et contribution." }, href: "/resources/restaurant-management-plan-" },
   { id: "restaurant-brief", type: { en: "Service brief", fr: "Brief de service" }, department: { en: "Restaurant", fr: "Restauration" }, course: { en: "Restaurant Management", fr: "Management de la restauration" }, title: { en: "Daily restaurant service brief", fr: "Brief quotidien de service restaurant" }, description: { en: "Prepare the team for covers, bookings, menu risks, service standards, staffing, upselling and recovery.", fr: "Préparez l’équipe pour couverts, réservations, risques menu, standards, staffing, vente additionnelle et recovery." }, href: "/resources/restaurant-daily-brief-" },
+  { id: "hotel-operations-toolkit", type: { en: "Operations toolkit", fr: "Boîte à outils opérationnelle" }, department: { en: "All departments", fr: "Tous les services" }, course: { en: "Whole-hotel operations", fr: "Opérations hôtelières" }, title: { en: "Hotel Operations Toolkit", fr: "Boîte à outils des opérations hôtelières" }, description: { en: "A practical collection of editable reports, forms, checklists and trackers for reception, housekeeping, maintenance, revenue, distribution, F&B, finance, security, HR and sales.", fr: "Une collection pratique de rapports, formulaires, checklists et tableaux éditables pour la réception, le housekeeping, la maintenance, le revenue, la distribution, la restauration, la finance, la sécurité, les RH et les ventes." }, href: "/resources/hotel-operations-toolkit-", formats: ["pdf", "docx", "xlsx"] },
   { id: "compression-case", type: { en: "Case study", fr: "Étude de cas" }, department: { en: "Integrated commercial", fr: "Commercial intégré" }, course: { en: "Revenue Management", fr: "Gestion des revenus" }, title: { en: "Compression-night decision case", fr: "Étude de cas : décision sur une nuit de compression" }, description: { en: "Test pricing, CTA, group displacement, total revenue and operational trade-offs in one realistic decision.", fr: "Testez prix, CTA, déplacement groupe, revenu total et arbitrages opérationnels dans une décision réaliste." }, href: "/courses/revenue-management", download: false },
 ];
 
@@ -62,7 +64,10 @@ export function ResourceLibrary({ lang }: { lang: Lang }) {
     free: "Free educational resource",
     download: "Download",
     open: "Open case",
-    file: "TXT download · adapt before operational use",
+    file: "PDF and editable Word download",
+    pdf: "PDF",
+    word: "Word",
+    excel: "Excel",
     case: "Course case study",
     empty: "No resources match this search. Try another term or clear a filter.",
   } : {
@@ -77,7 +82,10 @@ export function ResourceLibrary({ lang }: { lang: Lang }) {
     free: "Ressource pédagogique gratuite",
     download: "Télécharger",
     open: "Ouvrir l’étude",
-    file: "Téléchargement TXT · à adapter avant usage opérationnel",
+    file: "Téléchargement PDF et Word éditable",
+    pdf: "PDF",
+    word: "Word",
+    excel: "Excel",
     case: "Étude de cas du cours",
     empty: "Aucune ressource ne correspond à cette recherche. Essayez un autre terme ou effacez un filtre.",
   };
@@ -99,7 +107,7 @@ export function ResourceLibrary({ lang }: { lang: Lang }) {
           <h2 id="resource-library-title">{lang === "en" ? "Download, adapt and use the tools behind the lessons" : "Téléchargez, adaptez et utilisez les outils des leçons"}</h2>
           <p>{lang === "en" ? "Every file is bilingual, free and designed as a starting point for coaching or property-level adaptation. Course pages link back here so learners can move from explanation to workplace practice." : "Chaque fichier est bilingue, gratuit et conçu comme un point de départ pour le coaching ou l’adaptation à l’établissement. Les pages de cours renvoient ici pour passer de l’explication à la pratique terrain."}</p>
         </div>
-        <div className="resource-library-count"><strong>{items.length - 1}</strong><span>{lang === "en" ? "downloadable files" : "fichiers téléchargeables"}</span><strong>1</strong><span>{lang === "en" ? "case study" : "étude de cas"}</span></div>
+        <div className="resource-library-count"><strong>{items.filter((item) => item.download !== false).length}</strong><span>{lang === "en" ? "downloadable resources" : "ressources téléchargeables"}</span><strong>1</strong><span>{lang === "en" ? "case study" : "étude de cas"}</span></div>
       </div>
       <div className="resource-toolbar">
         <label className="resource-search"><span>{labels.search}</span><input type="search" value={term} onChange={(event) => setTerm(event.target.value)} placeholder={labels.placeholder} /></label>
@@ -107,12 +115,17 @@ export function ResourceLibrary({ lang }: { lang: Lang }) {
         <label><span>{labels.type}</span><select value={type} onChange={(event) => setType(event.target.value)}><option value="all">{labels.allTypes}</option>{types.map((item) => <option key={item} value={item}>{item}</option>)}</select></label>
       </div>
       <div className="resource-results-meta" role="status">{labels.showing} {filtered.length} {labels.resources}</div>
-      {filtered.length ? <div className="resource-grid">{filtered.map((item) => <article className="resource-card resource-library-card" key={item.id}>
+      {filtered.length ? <div className="resource-grid">{filtered.map((item) => {
+        const downloadable = item.download !== false;
+        const formats = item.formats ?? ["pdf", "docx"];
+        const formatLabels = { pdf: labels.pdf, docx: labels.word, xlsx: labels.excel };
+        return <article className="resource-card resource-library-card" key={item.id}>
         <div className="resource-card-top"><span className="resource-type">{item.type[lang]}</span><span className="resource-course">{item.course[lang]}</span></div>
         <h3>{item.title[lang]}</h3>
         <p>{item.description[lang]}</p>
-        <div className="resource-card-foot"><span className="resource-format">{item.download ? labels.file : labels.case}</span>{item.download ? <a className="resource-action" href={`${item.href}${lang}.txt`} download>{labels.download}</a> : <Link className="resource-action" href={`/${lang}${item.href}`}>{labels.open}</Link>}</div>
-      </article>)}</div> : <div className="empty-state">{labels.empty}</div>}
+        <div className="resource-card-foot"><span className="resource-format">{downloadable ? labels.file : labels.case}</span>{downloadable ? <div className="resource-actions">{formats.map((format) => <a className="resource-action" key={format} href={`${item.href}${lang}.${format}`} download>{formatLabels[format]} <span aria-hidden="true">↓</span></a>)}</div> : <Link className="resource-action" href={`/${lang}${item.href}`}>{labels.open}</Link>}</div>
+      </article>;
+      })}</div> : <div className="empty-state">{labels.empty}</div>}
     </div>
   </section>;
 }

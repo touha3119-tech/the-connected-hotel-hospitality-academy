@@ -156,7 +156,11 @@ test("server-renders the searchable bilingual resource library", async () => {
   assert.match(englishHtml, /All departments/i);
   assert.match(englishHtml, /OTA commission calculator/i);
   assert.match(englishHtml, /Front office shift handover/i);
-  assert.match(englishHtml, /downloadable files/i);
+  assert.match(englishHtml, /downloadable resources/i);
+  assert.match(englishHtml, /Hotel Operations Toolkit/i);
+  assert.match(englishHtml, /hotel-operations-toolkit-en\.pdf/i);
+  assert.match(englishHtml, /hotel-operations-toolkit-en\.docx/i);
+  assert.match(englishHtml, /hotel-operations-toolkit-en\.xlsx/i);
 
   const french = await render("/fr/resources");
   assert.equal(french.status, 200);
@@ -166,7 +170,11 @@ test("server-renders the searchable bilingual resource library", async () => {
   assert.match(frenchHtml, /Tous les services/i);
   assert.match(frenchHtml, /Calculateur de commission OTA/i);
   assert.match(frenchHtml, /Transmission de shift réception/i);
-  assert.match(frenchHtml, /fichiers téléchargeables/i);
+  assert.match(frenchHtml, /ressources téléchargeables/i);
+  assert.match(frenchHtml, /Boîte à outils des opérations hôtelières/i);
+  assert.match(frenchHtml, /hotel-operations-toolkit-fr\.pdf/i);
+  assert.match(frenchHtml, /hotel-operations-toolkit-fr\.docx/i);
+  assert.match(frenchHtml, /hotel-operations-toolkit-fr\.xlsx/i);
 });
 
 test("server-renders the academy-wide bilingual search page and index contract", async () => {
