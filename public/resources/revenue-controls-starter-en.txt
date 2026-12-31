@@ -1,0 +1,20 @@
+THE CONNECTED HOTEL — REVENUE CONTROLS STARTER
+English edition · Version 0.1
+
+Educational starting point. Adapt every step to the property’s approved policy, contract, system configuration and local requirements.
+
+DAILY CONTROL CHECKLIST
+[ ] Review occupancy, ADR, RevPAR and room-type availability.
+[ ] Review OTB, pickup, pace and unusual cancellation activity.
+[ ] Check high-demand dates and active restrictions.
+[ ] Confirm CTA, CTD and MLOS decisions are intentional and documented.
+[ ] Review group blocks, wash assumptions and displacement risk.
+[ ] Check channel parity, mapping exceptions and stop-sale status.
+[ ] Record decisions, owners and follow-up actions.
+
+CORE FORMULAS
+Occupancy = Sold room nights ÷ Available room nights × 100
+ADR = Room revenue ÷ Sold room nights
+RevPAR = Room revenue ÷ Available room nights
+
+Manager note: Always interpret metrics together. A higher ADR may come with lower occupancy; the decision must be evaluated against demand, contribution, guest impact and the hotel’s strategy.

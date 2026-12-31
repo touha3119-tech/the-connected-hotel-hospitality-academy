@@ -1,0 +1,20 @@
+THE CONNECTED HOTEL - DAILY FORECAST TEMPLATE
+Educational template - adapt definitions and formulas to the property.
+
+Date | Available rooms | OTB rooms | New pickup | Cancellations | Expected wash | Forecast rooms | Occupancy % | Forecast ADR | Room revenue | RevPAR | Key segment | Event / risk | Action owner
+-----|-----------------|-----------|------------|---------------|---------------|----------------|--------------|--------------|--------------|--------|--------------|-------------|-------------
+
+Core formulas:
+- Pickup rooms = current OTB - previous OTB.
+- Forecast rooms = OTB + expected future pickup - expected cancellations - expected no-shows - expected group wash +/- documented adjustment.
+- Occupancy = forecast rooms / available rooms x 100.
+- ADR = forecast room revenue / forecast rooms.
+- RevPAR = forecast room revenue / available rooms = occupancy rate x ADR.
+- Forecast variance = latest forecast - budget or prior forecast.
+
+Daily quality checks:
+- Reconcile OTB to PMS/CRS at the stated extraction time.
+- Check duplicate, cancelled, tentative and waitlist records.
+- Check room-type capacity and out-of-order inventory.
+- Record the method and assumptions used for future pickup.
+- Add the management action, owner and review date.

@@ -1,0 +1,41 @@
+THE CONNECTED HOTEL — RESERVATION COMMUNICATION TEMPLATES
+Version 0.1 | Educational template — review before operational use
+
+1. QUOTATION
+Subject: Your stay at [Hotel] — [Arrival] to [Departure]
+
+Dear [Name],
+Thank you for contacting [Hotel]. Based on [number] guest(s), we can offer:
+- Room: [room type]
+- Rate: [amount] [currency] per room per night / total stay
+- Includes: [inclusions]
+- Taxes and mandatory fees: [details]
+- Cancellation: [condition and deadline, including time zone]
+- Payment/guarantee: [details]
+This offer is valid until [date/time] and is subject to availability until confirmed.
+Please reply with [acceptance action].
+
+2. CONFIRMATION
+Subject: Confirmation [number] — [Hotel] — [Arrival]
+
+Dear [Name],
+Your reservation is confirmed:
+- Confirmation: [number]
+- Arrival / departure: [dates]
+- Guests: [occupancy]
+- Room: [room type]
+- Rate and inclusions: [details]
+- Total / taxes / fees: [details]
+- Payment and balance due: [details]
+- Cancellation condition: [details]
+Special requests are recorded as [request] and are subject to [availability/guarantee].
+Please contact [contact] if any detail needs to change.
+
+3. AMENDMENT
+We confirm the requested change from [old] to [new]. The revised rate/total is [amount]. The applicable cancellation and payment conditions are [details]. Please confirm that this revised arrangement is acceptable.
+
+4. CANCELLATION
+We confirm cancellation of reservation [number], received on [date/time/time zone]. The applicable charge/refund is [amount and reason]. No further action is required / [next action].
+
+5. PAYMENT FOLLOW-UP
+To secure the reservation, please complete [approved payment method] by [deadline]. If the guarantee is not received by that time, the reservation may be released according to the stated conditions. Do not include full card details in email.

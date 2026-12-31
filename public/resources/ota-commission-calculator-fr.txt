@@ -1,0 +1,27 @@
+THE CONNECTED HOTEL – CALCULATEUR COMMISSION OTA ET BRUT-NET
+Modèle pédagogique – adapter au contrat, aux taxes et aux règles comptables.
+
+Entrées
+Revenu chambres brut :
+Revenu commissionnable :
+Taux commission (%) :
+Frais de paiement :
+Coût promotion financé par l’hôtel :
+Autre coût canal :
+Nuitées consommées :
+Contribution annexe admissible :
+Coût variable service/récupération :
+
+Calculs
+Commission OTA = revenu commissionnable × taux de commission
+Revenu chambres net = brut − commission − paiement − promotion − autre coût canal
+ADR net = revenu chambres net ÷ nuitées consommées
+Coût de vente % = (commission + paiement + promotion + autre coût) ÷ brut × 100
+Contribution = revenu chambres net + contribution annexe − coût variable service/récupération
+
+Contrôles
+IDs réservation et période séjour :
+Référence contrat / plan tarifaire :
+Taxes ou extras exclus :
+Préparé par / date :
+Revu par / date :

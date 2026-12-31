@@ -1,0 +1,16 @@
+THE CONNECTED HOTEL – JOURNAL D’INCIDENT DISTRIBUTION
+ID incident / date / heure détection :
+Déclarant et responsable incident :
+Canal / système touché :
+Dates, chambres, tarifs ou réservations touchés :
+Impact client, inventaire et cash :
+Symptôme observé et lien preuve :
+Confinement immédiat :
+Ticket support / contact escalade :
+Communication envoyée et prochaine mise à jour :
+Test de reprise effectué :
+Réservations touchées rapprochées :
+Cause racine :
+Correction permanente :
+Prévention / mise à jour SOP :
+Clôturé par / date :

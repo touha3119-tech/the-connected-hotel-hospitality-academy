@@ -1,0 +1,23 @@
+THE CONNECTED HOTEL - JOURNAL DES HYPOTHESES DE PREVISION
+Template pedagogique - adapter a la politique approuvee de l'hotel avant usage operationnel.
+
+Version prevision:
+Prepare par:
+Date et heure preparation:
+Horizon:
+Periode dates de sejour:
+Heure extraction source:
+
+| Hypothese | Valeur / plage | Source ou preuve | Indicateur touche | Confiance | Responsable | Trigger revue | Date revue |
+|-----------|----------------|------------------|-------------------|-----------|-------------|---------------|------------|
+|           |                |                  |                   |           |             |               |            |
+|           |                |                  |                   |           |             |               |            |
+|           |                |                  |                   |           |             |               |            |
+
+Controles obligatoires:
+- Confirmer definition OTB et regles statut reservation.
+- Separar confirme, tentative, waitlist et demande refusee.
+- Preciser brut/net, chambres/nuitees et taxes incluses/exclues.
+- Tracer separement evenements, capacite, types chambres et canaux.
+- Conserver version precedente avant modification.
+- Publier cas base, baisse et hausse si incertitude importante.

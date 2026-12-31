@@ -1,0 +1,23 @@
+THE CONNECTED HOTEL — FICHE DE SEGMENTATION PARTENAIRE B2B
+Version 0.1 — modèle pédagogique ; à adapter à la politique de l’établissement.
+
+Partenaire :
+Responsable contrat :
+Date de revue :
+
+Noter chaque dimension de 1 (faible) à 5 (fort) :
+- Contribution nette :
+- Demande incrémentale / adéquation dates de besoin :
+- Accès marché ou segment :
+- Fiabilité paiement / crédit :
+- Qualité données et réservations :
+- Coût de service :
+- Fuite / risque opérationnel :
+
+Niveau suggéré :
+[ ] Stratégique   [ ] Tactique   [ ] Niche   [ ] Faible valeur / à réparer
+
+Preuves et commentaires :
+
+Décision : [ ] Conserver   [ ] Développer   [ ] Réparer   [ ] Restreindre   [ ] Sortir
+Action / responsable / échéance :

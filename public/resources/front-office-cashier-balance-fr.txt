@@ -1,0 +1,16 @@
+THE CONNECTED HOTEL - EQUILIBRE DE CAISSE RECEPTION
+
+DATE : __________  CAISSIER : __________  TEMOIN / SUPERVISEUR : __________
+
+Fond initial : __________
+Recettes cash : __________
+Paid-outs approuves : __________
+Remises cash : __________
+Especes attendues = fond + recettes - paid-outs - remises : __________
+Especes comptees : __________
+Settlement cartes / electronique : __________
+Remboursements et ajustements approuves : __________
+Ecart : __________
+
+Joindre tickets, paid-outs, approbations, settlement et explication de l'ecart.
+Ne jamais emprunter une autre caisse ni saisir un ajustement non approuve.

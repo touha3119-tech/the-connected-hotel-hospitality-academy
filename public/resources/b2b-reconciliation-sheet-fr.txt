@@ -1,0 +1,16 @@
+THE CONNECTED HOTEL — FICHE DE RAPPROCHEMENT B2B
+Version 0.1 — modèle pédagogique ; adapter aux règles Finance et au contrat.
+
+Partenaire / période relevé / responsable :
+Réservation ou voucher | Statut séjour | Nuitées hôtel | Nuitées partenaire | Montant hôtel | Montant partenaire | Écart | Type écart | Preuve | Action / échéance / responsable | Résolution
+
+Types : erreur donnée / interprétation contrat / ajustement service / décalage / vrai litige.
+
+Synthèse :
+Montant hôtel total :
+Montant partenaire total :
+Écart total :
+Montant contesté :
+Montant validé pour règlement :
+Exposition crédit ou escalade paiement :
+Cause racine et action prévention :

@@ -1,0 +1,20 @@
+THE CONNECTED HOTEL - TEMPLATE DE PREVISION QUOTIDIENNE
+Template pedagogique - adapter definitions et formules a l'etablissement.
+
+Date | Chambres disponibles | OTB | Pickup nouveau | Annulations | Wash attendu | Chambres prevues | Occupation % | ADR prevu | Revenu chambres | RevPAR | Segment principal | Evenement / risque | Responsable action
+------|----------------------|-----|---------------|-------------|--------------|------------------|--------------|-----------|-----------------|--------|-------------------|-------------------|-------------------
+
+Formules principales:
+- Pickup = OTB actuel - OTB precedent.
+- Chambres prevues = OTB + pickup futur - annulations - no-show - wash groupe +/- ajustement documente.
+- Occupation = chambres prevues / chambres disponibles x 100.
+- ADR = revenu chambres prevu / chambres prevues.
+- RevPAR = revenu chambres prevu / chambres disponibles = taux occupation x ADR.
+- Ecart prevision = derniere prevision - budget ou prevision precedente.
+
+Controles quotidiens:
+- Rapprocher OTB au PMS/CRS avec heure d'extraction.
+- Verifier doublons, annules, tentative et waitlist.
+- Verifier capacite par type et chambres hors service.
+- Tracer methode et hypotheses pickup futur.
+- Ajouter action manageriale, responsable et date de revue.

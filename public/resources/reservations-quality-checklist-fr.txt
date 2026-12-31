@@ -1,0 +1,41 @@
+THE CONNECTED HOTEL — CHECKLIST QUALITÉ RÉSERVATIONS
+Version 0.1 | Modèle pédagogique — adapter aux politiques et systèmes de l'établissement
+
+AVANT D'ENREGISTRER UNE NOUVELLE RÉSERVATION
+[ ] Nom et coordonnées client vérifiés
+[ ] Dates d'arrivée et de départ relues
+[ ] Adultes, enfants et âges confirmés
+[ ] Type de chambre et occupation adaptés
+[ ] Tarif, inclusions, taxes et frais expliqués
+[ ] Conditions d'annulation et de modification expliquées
+[ ] Payeur, garantie, acompte ou instruction paiement enregistrés
+[ ] Source et responsable enregistrés
+[ ] Demandes spéciales séparées des caractéristiques garanties
+
+AVANT D'ENVOYER LA CONFIRMATION
+[ ] Numéro de confirmation présent
+[ ] Chambre, tarif, nuits et total correspondent au PMS
+[ ] Échéance annulation et fuseau corrects
+[ ] Acompte/prépaiement et solde dû clairs
+[ ] Aucune note interne dans le message client
+[ ] Contact hôtel et prochaine action clairs
+
+CONTRÔLE AVANT ARRIVÉE
+[ ] Garanties absentes revues
+[ ] Exceptions de paiement revues
+[ ] Exceptions chambre et occupation revues
+[ ] Besoins accessibilité, communicantes et familles revus
+[ ] Rooming lists et facturation entreprise contrôlées
+[ ] Notes arrivée tôt/tard contrôlées
+[ ] Doublons et modifications ouvertes contrôlés
+[ ] Surbooking ou hors service escaladé
+[ ] Transmission réception effectuée
+
+APRÈS MODIFICATION, ANNULATION OU NO-SHOW
+[ ] Heure et demandeur enregistrés
+[ ] Politique et autorité vérifiées
+[ ] Prix, acompte, remboursement ou pénalité recalculés
+[ ] Inventaire mis à jour
+[ ] Confirmation révisée ou annulation envoyée
+[ ] Services concernés informés
+[ ] Trace d'audit et responsable complétés

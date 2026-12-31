@@ -1,0 +1,27 @@
+THE CONNECTED HOTEL – OTA COMMISSION AND GROSS-TO-NET WORKSHEET
+Educational template – adapt to your contract, tax and accounting rules.
+
+Inputs
+Gross room revenue:
+Commissionable revenue:
+Commission rate (%):
+Payment fees:
+Promotion cost funded by hotel:
+Other channel cost:
+Consumed room nights:
+Eligible ancillary contribution:
+Variable service/recovery cost:
+
+Calculations
+OTA commission = commissionable revenue × commission rate
+Net room revenue = gross room revenue − OTA commission − payment fees − promotion cost − other channel cost
+Net ADR = net room revenue ÷ consumed room nights
+Cost of sale % = (OTA commission + payment fees + promotion cost + other channel cost) ÷ gross room revenue × 100
+Contribution = net room revenue + eligible ancillary contribution − variable service/recovery cost
+
+Control notes
+Booking IDs and stay period:
+Contract / rate-plan reference:
+Excluded taxes or extras:
+Prepared by / date:
+Reviewed by / date:

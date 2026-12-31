@@ -1,0 +1,16 @@
+THE CONNECTED HOTEL — B2B RECONCILIATION SHEET
+Version 0.1 — educational template; adapt to Finance and contract rules.
+
+Partner / statement period / owner:
+Reservation or voucher | Stay status | Hotel room nights | Partner room nights | Hotel amount | Partner amount | Variance | Variance type | Evidence | Action / due date / owner | Resolution
+
+Variance types: data error / contract interpretation / service adjustment / timing / true dispute.
+
+Summary:
+Total hotel amount:
+Total partner amount:
+Total variance:
+Disputed amount:
+Amount approved for settlement:
+Credit exposure or payment escalation:
+Root cause and prevention action:

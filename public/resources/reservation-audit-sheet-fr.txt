@@ -1,0 +1,37 @@
+THE CONNECTED HOTEL — FICHE D'AUDIT QUOTIDIEN RÉSERVATIONS
+Version 0.1 | Modèle pédagogique — adapter seuils et responsables
+
+Date : __________  Auditeur : __________  Shift : __________
+
+POPULATION CONTRÔLÉE
+- Nouvelles réservations : ______
+- Modifications : ______
+- Annulations/no-shows : ______
+- Arrivées : ______
+- Groupes/comptes entreprise : ______
+
+JOURNAL DES EXCEPTIONS
+ID dossier | Client / compte | Exception | Risque client/financier/opérationnel | Responsable | Échéance | Action | Heure clôture
+__________ | ______________ | _________ | _________________________________ | ___________ | ________ | ______ | ____________
+__________ | ______________ | _________ | _________________________________ | ___________ | ________ | ______ | ____________
+__________ | ______________ | _________ | _________________________________ | ___________ | ________ | ______ | ____________
+
+COMPTAGES
+- Garantie absente : ______
+- Tarif/chambre/inclusion incorrecte : ______
+- Doublon : ______
+- Modification non résolue : ______
+- Paiement incohérent : ______
+- Risque demande spéciale : ______
+- Surbooking/hors service : ______
+
+KPI
+Garantie complète % = dossiers avec garantie valide ÷ dossiers nécessitant garantie × 100 = ______
+Temps clôture exception = heure clôture − heure identification = ______
+Taux erreur modification = dossiers corrigés ÷ dossiers modifiés audités × 100 = ______
+
+NOTE CAUSE RACINE
+Problème répété : ________________________
+Cause probable : _________________________
+Action corrective : ______________________
+Responsable et date revue : ______________

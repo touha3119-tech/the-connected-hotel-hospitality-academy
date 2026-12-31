@@ -1,0 +1,26 @@
+THE CONNECTED HOTEL — GROUP ROOMING LIST TEMPLATE
+Version 0.1 | Educational template — use with the signed contract and property policy
+
+Group name: __________________  Group code: __________
+Company / organiser: __________  Contact: ______________
+Arrival: __________  Departure: __________  Cut-off: __________
+Contracted rooms: ______  Deposit status: ______  Release terms: ______
+
+ROOMING LIST
+Line | Guest full name | Arrival | Departure | Room type | Occupancy | Rate / inclusions | Payment / payer | Requests | Status
+____ | ______________ | _______ | _________ | _________ | _________ | _________________ | ______________ | ________ | ______
+____ | ______________ | _______ | _________ | _________ | _________ | _________________ | ______________ | ________ | ______
+____ | ______________ | _______ | _________ | _________ | _________ | _________________ | ______________ | ________ | ______
+
+CONTROL POINTS
+[ ] Contracted block and release terms checked
+[ ] Latest rooming-list version identified
+[ ] Names and dates match the group request
+[ ] Room types and occupancy are feasible
+[ ] Payment and billing instructions are clear
+[ ] Special requests have owners
+[ ] Cut-off pickup reviewed
+[ ] Front Office, Housekeeping and Finance handover completed
+
+Pickup % = named or confirmed rooms ÷ contracted block × 100
+Final reconciliation: contracted ______ / named ______ / actual ______ / charged ______

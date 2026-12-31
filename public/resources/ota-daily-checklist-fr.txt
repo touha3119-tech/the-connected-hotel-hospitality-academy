@@ -1,0 +1,14 @@
+THE CONNECTED HOTEL – CHECKLIST QUOTIDIENNE DISTRIBUTION OTA
+Date :        Shift :        Responsable :
+
+[ ] Contrôler arrivées, modifications, annulations et demandes spéciales.
+[ ] Contrôler dates fortes, inventaire par chambre et restrictions actives.
+[ ] Contrôler affichage tarif et repas pour chambres et occupations clés.
+[ ] Contrôler messages échoués, alertes zéro disponibilité et tickets support.
+[ ] Contrôler exceptions paiement agency / merchant / VCC.
+[ ] Contrôler promotions nouvelles ou modifications extranet non approuvées.
+[ ] Contrôler une offre côté client sur OTA et appareil prioritaires.
+[ ] Journaliser exceptions avec ID, heure, preuve et responsable.
+[ ] Communiquer actions à réservations, réception, finance ou revenue.
+
+Escalader immédiatement : mauvais produit chambre, double paiement, stop sell sans responsable, annulation non reçue, fraude suspectée ou erreur tarif/inventaire sur date forte.

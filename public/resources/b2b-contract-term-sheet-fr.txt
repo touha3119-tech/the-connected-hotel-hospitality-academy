@@ -1,0 +1,22 @@
+THE CONNECTED HOTEL — FICHE DE CONDITIONS CONTRAT B2B
+Version 0.1 — modèle pédagogique ; le contrat signé reste le document de référence.
+
+Partenaire / entité juridique :
+Type : [ ] Agence [ ] Tour-opérateur [ ] Grossiste [ ] Bedbank [ ] DMC
+Marché source / revente aval autorisée :
+Responsable / approbateur :
+Validité réservation / validité séjour :
+Chambres et occupation :
+Base tarifaire : [ ] Brut [ ] Net [ ] Commissionnable [ ] Dynamique
+Tarif, devise et traitement fiscal :
+Inclusions / exclusions / plan repas :
+Conditions FIT / groupe / package :
+Allotement / free sale / sur demande :
+Release / blackout / CTA / CTD / minimum séjour :
+Annulation / no-show :
+Paiement, acompte, limite crédit et facture :
+Règles voucher et rooming list :
+Mapping et validation réservation test :
+Stop sale et contrôles revente :
+Date de revue / objectif production :
+Exceptions et preuves d’approbation :

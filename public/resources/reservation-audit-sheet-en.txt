@@ -1,0 +1,37 @@
+THE CONNECTED HOTEL — DAILY RESERVATION AUDIT SHEET
+Version 0.1 | Educational template — adapt thresholds and owners
+
+Date: __________  Auditor: __________  Shift: __________
+
+CHECK POPULATION
+- New reservations checked: ______
+- Amendments checked: ______
+- Cancellations/no-shows checked: ______
+- Arrivals checked: ______
+- Group/corporate records checked: ______
+
+EXCEPTION LOG
+Reservation ID | Guest / account | Exception | Risk (guest/financial/operational) | Owner | Deadline | Action | Closed time
+______________ | ______________ | _________ | ________________________________ | _____ | ________ | ______ | __________
+______________ | ______________ | _________ | ________________________________ | _____ | ________ | ______ | __________
+______________ | ______________ | _________ | ________________________________ | _____ | ________ | ______ | __________
+
+CONTROL COUNTS
+- Missing guarantee: ______
+- Wrong rate/room/inclusion: ______
+- Duplicate record: ______
+- Unresolved amendment: ______
+- Payment mismatch: ______
+- Special-request risk: ______
+- Overbooking/out-of-order exposure: ______
+
+KPIs
+Guarantee completion % = reservations with valid guarantee ÷ reservations requiring guarantee × 100 = ______
+Exception closure time = closed time − identified time = ______
+Amendment error rate = amended records needing correction ÷ amended records audited × 100 = ______
+
+ROOT-CAUSE NOTE
+Repeated issue: __________________________
+Likely cause: ____________________________
+Corrective action: _______________________
+Owner and review date: ___________________

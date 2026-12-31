@@ -1,0 +1,23 @@
+THE CONNECTED HOTEL - FORECAST ASSUMPTION LOG
+Educational template - adapt to the hotel's approved policy before operational use.
+
+Forecast version:
+Prepared by:
+Preparation date and time:
+Forecast horizon:
+Stay-date range:
+Source extraction time:
+
+| Assumption | Value / range | Source or evidence | Affected metric | Confidence | Owner | Review trigger | Review date |
+|------------|---------------|-------------------|-----------------|------------|-------|----------------|-------------|
+|            |               |                   |                 |            |       |                |             |
+|            |               |                   |                 |            |       |                |             |
+|            |               |                   |                 |            |       |                |             |
+
+Required checks:
+- Confirm the OTB definition and reservation status rules.
+- Separate confirmed, tentative, waitlist and rejected demand.
+- State whether figures are gross or net, rooms or room nights, and inclusive or exclusive of tax.
+- Record event, capacity, room-type and channel assumptions separately.
+- Preserve the previous forecast version before making changes.
+- Publish base, downside and upside cases when uncertainty is material.

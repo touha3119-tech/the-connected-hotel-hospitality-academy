@@ -1,0 +1,16 @@
+THE CONNECTED HOTEL – DISTRIBUTION INCIDENT LOG
+Incident ID / date / time detected:
+Reporter and incident owner:
+Affected channel / system:
+Affected dates, room types, rates or reservations:
+Guest, inventory and cash impact:
+Observed symptom and evidence link:
+Immediate containment:
+Support ticket / escalation contact:
+Communication sent and next update time:
+Recovery test completed:
+Affected bookings reconciled:
+Root cause:
+Permanent correction:
+Prevention / SOP update:
+Closed by / date:

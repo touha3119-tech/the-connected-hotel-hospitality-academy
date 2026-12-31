@@ -1,0 +1,15 @@
+THE CONNECTED HOTEL - CONTROLE DES ARRIVEES RECEPTION
+
+Usage : briefing avant arrivee et suivi des exceptions. Adapter a la politique de l'etablissement.
+
+DATE : __________  SHIFT : __________  RESPONSABLE : __________
+
+Arrivee / Chambre / Client ou groupe / Besoin cle / Risque paiement / Responsable service / Echeance / Statut / Promesse client
+
+Questions prioritaires :
+1. Quelles arrivees ont un risque securite, accessibilite, preparation ou paiement ?
+2. Quelles chambres doivent etre inspectees ou bloquees ?
+3. Quel groupe, VIP, repeat ou demande speciale a un responsable nomme ?
+4. Que dira-t-on au client, qui le dira et quand ?
+
+Cloture briefing : points ouverts, autorite escalade, backup et heure de prochaine revue.

@@ -1,0 +1,11 @@
+REVPAR PRACTICE EXAMPLE
+
+Available room nights: 100
+Sold room nights: 70
+Room revenue: €8,400
+
+Occupancy = 70 ÷ 100 × 100 = 70%
+ADR = €8,400 ÷ 70 = €120
+RevPAR = €8,400 ÷ 100 = €84
+
+Interpretation: the hotel sold 70% of its available inventory at an average room rate of €120, producing €84 of room revenue per available room night.

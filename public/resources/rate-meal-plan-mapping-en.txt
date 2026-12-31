@@ -1,0 +1,21 @@
+THE CONNECTED HOTEL – ROOM / RATE / MEAL PLAN MAPPING MATRIX
+Use one row per sellable combination and test before go-live.
+
+Room ID and hotel name:
+OTA room ID:
+Room category / bed / view:
+Maximum occupancy:
+Rate-plan ID and name:
+Public / fenced / targeted:
+Cancellation and deposit rule:
+Payment model: hotel collect / agency collect / merchant / VCC
+Meal code: RO / BB / HB / FB / AI / other
+Meal detail and service time:
+Adult supplement:
+Child policy and supplement:
+Tax and fee display:
+Inventory source:
+PMS / CRS code:
+Test booking ID:
+Validated by / date:
+Open issues / correction owner:

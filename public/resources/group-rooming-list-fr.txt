@@ -1,0 +1,26 @@
+THE CONNECTED HOTEL — MODÈLE ROOMING LIST GROUPE
+Version 0.1 | Modèle pédagogique — utiliser avec contrat signé et politique hôtel
+
+Nom groupe : __________________  Code groupe : __________
+Entreprise / organisateur : _____ Contact : ______________
+Arrivée : __________  Départ : __________  Cut-off : __________
+Chambres contractées : ______  Acompte : ______  Conditions release : ______
+
+ROOMING LIST
+Ligne | Nom complet | Arrivée | Départ | Type chambre | Occupation | Tarif / inclusions | Paiement / payeur | Demandes | Statut
+_____ | ___________ | _______ | _______ | ___________ | _________ | _________________ | _________________ | ________ | ______
+_____ | ___________ | _______ | _______ | ___________ | _________ | _________________ | _________________ | ________ | ______
+_____ | ___________ | _______ | _______ | ___________ | _________ | _________________ | _________________ | ________ | ______
+
+POINTS DE CONTRÔLE
+[ ] Bloc contractuel et release vérifiés
+[ ] Version rooming list identifiée
+[ ] Noms et dates correspondent à la demande
+[ ] Chambres et occupations réalisables
+[ ] Instructions paiement/facturation claires
+[ ] Demandes spéciales avec responsables
+[ ] Pickup revu au cut-off
+[ ] Transmission Réception, Étages et Finance effectuée
+
+Pickup % = chambres nommées ou confirmées ÷ bloc contractuel × 100
+Rapprochement final : contracté ______ / nommé ______ / réalisé ______ / facturé ______

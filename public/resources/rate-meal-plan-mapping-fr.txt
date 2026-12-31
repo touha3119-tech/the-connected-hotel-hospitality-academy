@@ -1,0 +1,21 @@
+THE CONNECTED HOTEL – MATRICE MAPPING CHAMBRE / TARIF / REPAS
+Une ligne par combinaison vendable ; tester avant mise en ligne.
+
+ID chambre et nom hôtel :
+ID chambre OTA :
+Catégorie / lit / vue :
+Occupation maximale :
+ID et nom plan tarifaire :
+Public / fermé / ciblé :
+Annulation et acompte :
+Modèle paiement : hotel collect / agency / merchant / VCC
+Code repas : RO / BB / HB / FB / AI / autre
+Détail repas et horaires :
+Supplément adulte :
+Politique et supplément enfant :
+Affichage taxes et frais :
+Source inventaire :
+Code PMS / CRS :
+ID réservation test :
+Validé par / date :
+Problèmes / responsable correction :

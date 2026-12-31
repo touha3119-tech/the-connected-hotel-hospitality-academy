@@ -1,0 +1,42 @@
+THE CONNECTED HOTEL – COMMERCIAL MEETING PACK
+Educational template – use with the hotel's agreed KPI definitions.
+
+MEETING PURPOSE
+- Decision question:
+- Period and data cut-off:
+- Attendees and decision rights:
+
+PERFORMANCE SNAPSHOT
+Metric | Actual | Budget | Latest forecast | Last year | Market context | Comment
+Occupancy:
+ADR:
+RevPAR:
+Total revenue:
+Contribution / GOP:
+Direct conversion:
+Pipeline weighted value:
+
+DEMAND AND MIX
+- Pickup and pace:
+- Segment movement:
+- Channel movement and cost:
+- Event / compression dates:
+- Cancellations, no-shows and wash:
+
+DECISIONS
+1. Decision:
+   Evidence:
+   Options:
+   Recommendation:
+   Owner / due date:
+2. Decision:
+   Evidence:
+   Options:
+   Recommendation:
+   Owner / due date:
+
+RISK REGISTER
+Risk | Likelihood | Impact | Mitigation | Owner | Trigger
+
+FOLLOW-UP
+Action | Owner | Due date | Evidence of completion | Result at next review

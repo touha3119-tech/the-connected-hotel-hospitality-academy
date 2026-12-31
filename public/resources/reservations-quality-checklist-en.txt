@@ -1,0 +1,41 @@
+THE CONNECTED HOTEL — RESERVATIONS QUALITY CHECKLIST
+Version 0.1 | Educational template — adapt to your property policy and systems
+
+BEFORE SAVING A NEW RESERVATION
+[ ] Guest name and contact details verified
+[ ] Arrival and departure dates repeated back
+[ ] Adults, children and ages confirmed
+[ ] Room type and occupancy suitable
+[ ] Rate plan, inclusions, taxes and fees explained
+[ ] Cancellation and amendment conditions explained
+[ ] Payer, guarantee, deposit or payment instruction recorded
+[ ] Source and responsible owner recorded
+[ ] Special requests separated from guaranteed features
+
+BEFORE SENDING CONFIRMATION
+[ ] Confirmation number present
+[ ] Room, rate, nights and total amount match the PMS
+[ ] Cancellation deadline and time zone are correct
+[ ] Deposit/prepayment and balance due are clear
+[ ] Guest-facing message contains no internal notes
+[ ] Hotel contact and next action are clear
+
+PRE-ARRIVAL CONTROL
+[ ] Missing guarantees reviewed
+[ ] Payment exceptions reviewed
+[ ] Room type and occupancy exceptions reviewed
+[ ] Accessibility, connecting-room and family needs reviewed
+[ ] Group rooming lists and corporate billing checked
+[ ] Early/late arrival notes checked
+[ ] Duplicates and unresolved amendments checked
+[ ] Overbooking or out-of-order exposure escalated
+[ ] Front Office handover completed
+
+AFTER AN AMENDMENT, CANCELLATION OR NO-SHOW
+[ ] Request time and requester recorded
+[ ] Policy and authority checked
+[ ] Price, deposit, refund or penalty recalculated
+[ ] Inventory status updated
+[ ] Revised confirmation or cancellation sent
+[ ] Affected departments informed
+[ ] Audit trail and owner completed

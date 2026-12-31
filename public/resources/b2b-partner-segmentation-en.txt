@@ -1,0 +1,23 @@
+THE CONNECTED HOTEL — B2B PARTNER SEGMENTATION WORKSHEET
+Version 0.1 — educational template; adapt to property policy.
+
+Partner:
+Contract owner:
+Review date:
+
+Score each dimension from 1 (weak) to 5 (strong):
+- Net contribution:
+- Incremental demand / need-period fit:
+- Market or segment access:
+- Payment reliability / credit:
+- Data and booking quality:
+- Cost to serve:
+- Leakage / operational risk:
+
+Suggested tier:
+[ ] Strategic   [ ] Tactical   [ ] Niche   [ ] Low-value / repair
+
+Evidence and comments:
+
+Decision: [ ] Keep   [ ] Grow   [ ] Repair   [ ] Restrict   [ ] Exit
+Next action / owner / deadline:

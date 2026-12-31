@@ -1,0 +1,14 @@
+THE CONNECTED HOTEL – DAILY OTA DISTRIBUTION CHECKLIST
+Date:        Shift:        Owner:
+
+[ ] Check arrivals, amendments, cancellations and special requests.
+[ ] Check high-demand dates, room-type inventory and active restrictions.
+[ ] Check rate and meal-plan display for key room types and occupancies.
+[ ] Check failed connection messages, zero availability alerts and support cases.
+[ ] Check agency / merchant / VCC payment exceptions.
+[ ] Check new promotions or unapproved extranet changes.
+[ ] Check one guest-facing sample on priority OTA and device.
+[ ] Log exceptions with booking ID, time, evidence and owner.
+[ ] Communicate actions to reservations, front office, finance or revenue.
+
+Escalate immediately: wrong room product, payment duplication, active stop sell with no owner, failed cancellation, suspected fraud, or peak-date rate/inventory error.

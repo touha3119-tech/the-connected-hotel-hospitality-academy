@@ -1,0 +1,7 @@
+import { AcademyHome } from "../components/academy";
+import { normalizeLang } from "../lib/locale";
+
+export default async function LanguageHome({ params }: { params: Promise<{ lang: string }> }) {
+  const { lang } = await params;
+  return <AcademyHome lang={normalizeLang(lang)} />;
+}

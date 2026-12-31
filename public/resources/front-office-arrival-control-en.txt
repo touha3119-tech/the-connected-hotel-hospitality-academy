@@ -1,0 +1,15 @@
+THE CONNECTED HOTEL - FRONT OFFICE ARRIVAL CONTROL
+
+Use: daily pre-arrival briefing and exception control. Adapt to property policy.
+
+DATE: __________  SHIFT: __________  OWNER: __________
+
+Arrival / Room / Guest or group / Key need / Payment risk / Department owner / Deadline / Status / Guest promise
+
+Priority questions:
+1. Which arrivals have safety, accessibility, room-readiness or payment risk?
+2. Which rooms must be inspected or held before arrival?
+3. Which group, VIP, repeat or special request needs a named owner?
+4. What will the guest be told, by whom and by when?
+
+Close the briefing: unresolved items, escalation authority, backup coverage and next review time.

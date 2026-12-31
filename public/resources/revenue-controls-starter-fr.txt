@@ -1,0 +1,20 @@
+THE CONNECTED HOTEL — DÉMARRAGE DES CONTRÔLES DE REVENU
+Édition française · Version 0.1
+
+Support pédagogique de départ. Adaptez chaque étape aux procédures approuvées, aux contrats, à la configuration des systèmes et aux exigences locales.
+
+CHECKLISTE QUOTIDIENNE
+[ ] Revoir l’occupation, l’ADR, le RevPAR et la disponibilité par type de chambre.
+[ ] Revoir l’OTB, le pickup, le pace et les annulations inhabituelles.
+[ ] Revoir les dates de forte demande et les restrictions actives.
+[ ] Confirmer que les décisions CTA, CTD et MLOS sont intentionnelles et documentées.
+[ ] Revoir les blocs de groupes, les hypothèses de wash et le risque de displacement.
+[ ] Contrôler la parité, les exceptions de mapping et les stop sales.
+[ ] Documenter les décisions, les responsables et les actions de suivi.
+
+FORMULES CLÉS
+Occupation = Nuitées vendues ÷ Nuitées disponibles × 100
+ADR = Revenu chambres ÷ Nuitées vendues
+RevPAR = Revenu chambres ÷ Nuitées disponibles
+
+Note managériale : interprétez toujours les indicateurs ensemble. Un ADR plus élevé peut s’accompagner d’une occupation plus faible ; la décision doit être évaluée selon la demande, la contribution, l’impact client et la stratégie de l’hôtel.

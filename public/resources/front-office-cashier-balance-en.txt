@@ -1,0 +1,16 @@
+THE CONNECTED HOTEL - FRONT OFFICE CASHIER BALANCE
+
+DATE: __________  CASHIER: __________  WITNESS / SUPERVISOR: __________
+
+Opening float: __________
+Cash receipts: __________
+Approved paid-outs: __________
+Cash drops: __________
+Expected cash = opening float + receipts - paid-outs - drops: __________
+Counted cash: __________
+Card / electronic settlement: __________
+Refunds and adjustments with approval: __________
+Over / short: __________
+
+Attach receipts, paid-out forms, approvals, card settlement and explanation of any difference.
+Never borrow from another drawer or create an unapproved adjustment to force a balance.

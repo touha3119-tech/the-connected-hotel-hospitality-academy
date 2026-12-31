@@ -1,0 +1,41 @@
+THE CONNECTED HOTEL — MODÈLES DE COMMUNICATION RÉSERVATIONS
+Version 0.1 | Modèle pédagogique — vérifier avant usage opérationnel
+
+1. DEVIS
+Objet : Votre séjour à [Hôtel] — du [Arrivée] au [Départ]
+
+Bonjour [Nom],
+Merci d'avoir contacté [Hôtel]. Pour [nombre] client(s), nous proposons :
+- Chambre : [type]
+- Tarif : [montant] [devise] par chambre et par nuit / total séjour
+- Inclus : [inclusions]
+- Taxes et frais obligatoires : [détails]
+- Annulation : [condition et échéance avec fuseau]
+- Paiement/garantie : [détails]
+Cette offre est valable jusqu'au [date/heure] et reste sous réserve de disponibilité jusqu'à confirmation.
+Merci de répondre avec [action d'acceptation].
+
+2. CONFIRMATION
+Objet : Confirmation [numéro] — [Hôtel] — [Arrivée]
+
+Bonjour [Nom],
+Votre réservation est confirmée :
+- Confirmation : [numéro]
+- Arrivée / départ : [dates]
+- Clients : [occupation]
+- Chambre : [type]
+- Tarif et inclusions : [détails]
+- Total / taxes / frais : [détails]
+- Paiement et solde dû : [détails]
+- Condition d'annulation : [détails]
+Les demandes spéciales sont enregistrées comme [demande] et restent [sous réserve/garanties].
+Contactez [contact] en cas de modification.
+
+3. MODIFICATION
+Nous confirmons la modification de [ancien] vers [nouveau]. Le nouveau tarif/total est de [montant]. Les conditions d'annulation et de paiement sont [détails]. Merci de confirmer votre accord.
+
+4. ANNULATION
+Nous confirmons l'annulation du dossier [numéro], reçue le [date/heure/fuseau]. Le débit/remboursement applicable est de [montant et motif]. [Aucune action complémentaire / prochaine action].
+
+5. RELANCE PAIEMENT
+Pour garantir la réservation, merci de compléter [méthode approuvée] avant [échéance]. Sans garantie, le dossier pourra être libéré selon les conditions indiquées. Ne jamais envoyer une carte complète par email.
