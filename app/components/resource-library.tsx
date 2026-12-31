@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Lang } from "../lib/locale";
+import appendixCatalog from "../lib/appendix-catalog.json";
 
 type ResourceItem = {
   id: string;
@@ -44,14 +45,86 @@ export const resourceData: ResourceItem[] = [
   { id: "restaurant-plan", type: { en: "Operating plan", fr: "Plan d’exploitation" }, department: { en: "Restaurant", fr: "Restauration" }, course: { en: "Restaurant Management", fr: "Management de la restauration" }, title: { en: "Restaurant management operating plan", fr: "Plan d’exploitation restaurant" }, description: { en: "Connect concept, menu, kitchen, service, safety, people, guest experience, revenue and contribution.", fr: "Reliez concept, carte, cuisine, service, sécurité, équipes, expérience client, revenu et contribution." }, href: "/resources/restaurant-management-plan-" },
   { id: "restaurant-brief", type: { en: "Service brief", fr: "Brief de service" }, department: { en: "Restaurant", fr: "Restauration" }, course: { en: "Restaurant Management", fr: "Management de la restauration" }, title: { en: "Daily restaurant service brief", fr: "Brief quotidien de service restaurant" }, description: { en: "Prepare the team for covers, bookings, menu risks, service standards, staffing, upselling and recovery.", fr: "Préparez l’équipe pour couverts, réservations, risques menu, standards, staffing, vente additionnelle et recovery." }, href: "/resources/restaurant-daily-brief-" },
   { id: "hotel-operations-toolkit", type: { en: "Operations toolkit", fr: "Boîte à outils opérationnelle" }, department: { en: "All departments", fr: "Tous les services" }, course: { en: "Whole-hotel operations", fr: "Opérations hôtelières" }, title: { en: "Hotel Operations Toolkit", fr: "Boîte à outils des opérations hôtelières" }, description: { en: "A practical collection of editable reports, forms, checklists and trackers for reception, housekeeping, maintenance, revenue, distribution, F&B, finance, security, HR and sales.", fr: "Une collection pratique de rapports, formulaires, checklists et tableaux éditables pour la réception, le housekeeping, la maintenance, le revenue, la distribution, la restauration, la finance, la sécurité, les RH et les ventes." }, href: "/resources/hotel-operations-toolkit-", formats: ["pdf", "docx", "xlsx"] },
+  { id: "hotel-operations-appendix-index", type: { en: "Master index", fr: "Index principal" }, department: { en: "All departments", fr: "Tous les services" }, course: { en: "Whole-hotel operations", fr: "Opérations hôtelières" }, title: { en: "Hotel Operations Appendix Index", fr: "Index des annexes opérations hôtelières" }, description: { en: "A searchable and printable index of all 112 individual department forms, reports, checklists, worksheets and trackers.", fr: "Un index consultable et imprimable des 112 formulaires, rapports, checklists, fiches et tableaux de suivi par département." }, href: "/resources/hotel-operations-appendix-index-", formats: ["pdf", "docx"] },
   { id: "compression-case", type: { en: "Case study", fr: "Étude de cas" }, department: { en: "Integrated commercial", fr: "Commercial intégré" }, course: { en: "Revenue Management", fr: "Gestion des revenus" }, title: { en: "Compression-night decision case", fr: "Étude de cas : décision sur une nuit de compression" }, description: { en: "Test pricing, CTA, group displacement, total revenue and operational trade-offs in one realistic decision.", fr: "Testez prix, CTA, déplacement groupe, revenu total et arbitrages opérationnels dans une décision réaliste." }, href: "/courses/revenue-management", download: false },
 ];
+
+const appendixDepartments: Record<string, { en: string; fr: string; courseEn: string; courseFr: string }> = {
+  reception: { en: "Reception and Front Office", fr: "Réception et Front Office", courseEn: "Front Office Management", courseFr: "Gestion de la réception" },
+  reservations: { en: "Reservations", fr: "Réservations", courseEn: "Reservations Management", courseFr: "Gestion des réservations" },
+  housekeeping: { en: "Housekeeping", fr: "Housekeeping", courseEn: "Housekeeping Operations", courseFr: "Opérations housekeeping" },
+  maintenance: { en: "Maintenance and Engineering", fr: "Maintenance et Technique", courseEn: "Hotel Operations", courseFr: "Opérations hôtelières" },
+  revenue: { en: "Revenue and Commercial", fr: "Revenue et Commercial", courseEn: "Revenue Management", courseFr: "Gestion des revenus" },
+  distribution: { en: "Online Distribution and OTAs", fr: "Distribution en ligne et OTA", courseEn: "Online Distribution and OTAs", courseFr: "Distribution en ligne et OTA" },
+  b2b: { en: "B2B and Wholesale", fr: "B2B et Wholesale", courseEn: "B2B and Wholesale Distribution", courseFr: "Distribution B2B et wholesale" },
+  fb: { en: "Food and Beverage", fr: "Restauration", courseEn: "Restaurant Management", courseFr: "Management de la restauration" },
+  finance: { en: "Finance and Cashiering", fr: "Finance et Caisse", courseEn: "Hotel Management", courseFr: "Management hôtelier" },
+  security: { en: "Security and Emergencies", fr: "Sécurité et Urgences", courseEn: "Hotel Management", courseFr: "Management hôtelier" },
+  hr: { en: "Human Resources and Training", fr: "Ressources humaines et Formation", courseEn: "Hotel Management", courseFr: "Management hôtelier" },
+  sales: { en: "Sales, Groups and Events", fr: "Ventes, Groupes et Événements", courseEn: "Hotel Commercial Strategy", courseFr: "Stratégie commerciale hôtelière" },
+};
+
+const appendixKindFr: Record<string, string> = {
+  report: "Rapport",
+  form: "Formulaire",
+  sheet: "Fiche",
+  log: "Journal",
+  checklist: "Checklist",
+  template: "Template",
+  "audit sheet": "Fiche audit",
+  "follow-up": "Suivi",
+  templates: "Modèles",
+  tracker: "Suivi",
+  "meeting pack": "Pack réunion",
+  dashboard: "Tableau de bord",
+  worksheet: "Fiche pratique",
+  calendar: "Calendrier",
+  calculator: "Calculateur",
+  comparison: "Comparaison",
+  reconciliation: "Rapprochement",
+  "mapping sheet": "Fiche mapping",
+  audit: "Audit",
+  analysis: "Analyse",
+  schedule: "Planning",
+  control: "Contrôle",
+  record: "Compte rendu",
+  briefing: "Briefing",
+  "function sheet": "Fiche fonction",
+  summary: "Synthèse",
+  "term sheet": "Fiche conditions",
+  review: "Revue",
+};
+
+function titleCase(value: string) {
+  return value.replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+const appendixResourceData: ResourceItem[] = appendixCatalog.map((item) => {
+  const department = appendixDepartments[item.department];
+  const kindEn = titleCase(item.kind);
+  const kindFr = appendixKindFr[item.kind] ?? "Ressource";
+  return {
+    id: `appendix-${item.id}`,
+    type: { en: kindEn, fr: kindFr },
+    department: { en: department.en, fr: department.fr },
+    course: { en: department.courseEn, fr: department.courseFr },
+    title: { en: item.en, fr: item.fr },
+    description: {
+      en: `Printable and editable ${item.kind} for ${department.en}. Record the evidence, owner, deadline and closure required for professional hotel operations.`,
+      fr: `${kindFr} imprimable et éditable pour ${department.fr}. Notez la preuve, le responsable, l'échéance et la clôture nécessaires aux opérations hôtelières professionnelles.`,
+    },
+    href: `/resources/appendix-${item.id}-`,
+    formats: ["pdf", "docx"],
+  };
+});
+
+export const allResourceData: ResourceItem[] = [...resourceData, ...appendixResourceData];
 
 export function ResourceLibrary({ lang }: { lang: Lang }) {
   const [term, setTerm] = useState("");
   const [department, setDepartment] = useState("all");
   const [type, setType] = useState("all");
-  const items = resourceData;
+  const items = allResourceData;
   const labels = lang === "en" ? {
     search: "Search resources",
     placeholder: "Search by title, department or topic",
@@ -107,7 +180,7 @@ export function ResourceLibrary({ lang }: { lang: Lang }) {
           <h2 id="resource-library-title">{lang === "en" ? "Download, adapt and use the tools behind the lessons" : "Téléchargez, adaptez et utilisez les outils des leçons"}</h2>
           <p>{lang === "en" ? "Every file is bilingual, free and designed as a starting point for coaching or property-level adaptation. Course pages link back here so learners can move from explanation to workplace practice." : "Chaque fichier est bilingue, gratuit et conçu comme un point de départ pour le coaching ou l’adaptation à l’établissement. Les pages de cours renvoient ici pour passer de l’explication à la pratique terrain."}</p>
         </div>
-        <div className="resource-library-count"><strong>{items.filter((item) => item.download !== false).length}</strong><span>{lang === "en" ? "downloadable resources" : "ressources téléchargeables"}</span><strong>1</strong><span>{lang === "en" ? "case study" : "étude de cas"}</span></div>
+        <div className="resource-library-count"><strong>{appendixCatalog.length}</strong><span>{lang === "en" ? "individual appendices" : "annexes individuelles"}</span><strong>{items.filter((item) => item.download !== false).length}</strong><span>{lang === "en" ? "downloadable resources" : "ressources téléchargeables"}</span></div>
       </div>
       <div className="resource-toolbar">
         <label className="resource-search"><span>{labels.search}</span><input type="search" value={term} onChange={(event) => setTerm(event.target.value)} placeholder={labels.placeholder} /></label>

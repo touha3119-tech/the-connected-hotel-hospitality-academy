@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Iterable
 
 from docx import Document
-from docx.enum.section import WD_SECTION
+from docx.enum.section import WD_ORIENT, WD_SECTION
 from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
@@ -84,12 +84,20 @@ def set_cell_border(cell, color: str = LINE, size: str = "6") -> None:
         element.set(qn("w:color"), color)
 
 
-def style_doc(doc: Document) -> None:
+def style_doc(doc: Document, landscape_mode: bool = False) -> None:
     section = doc.sections[0]
-    section.top_margin = Inches(0.7)
-    section.bottom_margin = Inches(0.65)
-    section.left_margin = Inches(0.75)
-    section.right_margin = Inches(0.75)
+    if landscape_mode:
+        section.orientation = WD_ORIENT.LANDSCAPE
+        section.page_width, section.page_height = section.page_height, section.page_width
+        section.top_margin = Inches(0.5)
+        section.bottom_margin = Inches(0.5)
+        section.left_margin = Inches(0.5)
+        section.right_margin = Inches(0.5)
+    else:
+        section.top_margin = Inches(0.7)
+        section.bottom_margin = Inches(0.65)
+        section.left_margin = Inches(0.75)
+        section.right_margin = Inches(0.75)
     styles = doc.styles
     normal = styles["Normal"]
     normal.font.name = "Times New Roman"
@@ -137,7 +145,12 @@ def add_doc_table(doc: Document, headers: list[str], rows: list[list[str]], widt
     table = doc.add_table(rows=1, cols=len(headers))
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.style = "Table Grid"
+    table.autofit = False
     hdr = table.rows[0].cells
+    header_properties = hdr[0]._tc.get_or_add_tcPr()
+    header_repeat = OxmlElement("w:tblHeader")
+    header_repeat.set(qn("w:val"), "true")
+    header_properties.append(header_repeat)
     for i, header in enumerate(headers):
         hdr[i].text = clean_text(header)
         set_cell_shading(hdr[i], NAVY)
@@ -201,13 +214,17 @@ def add_text_body_doc(doc: Document, lines: Iterable[str], table_rows: list[list
         else:
             doc.add_paragraph(line)
     if table_rows:
-        add_doc_table(doc, table_rows[0], table_rows[1:], [1.25] * len(table_rows[0]))
+        for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(table_rows[0], table_rows[1:])):
+            if chunk_index:
+                doc.add_paragraph("Continuation of table")
+            add_doc_table(doc, chunk_headers, chunk_rows, [1.55] * len(chunk_headers))
 
 
 def write_resource_docx(source: Path, target: Path) -> None:
     title, lines, table_rows = parse_text_resource(source)
     doc = Document()
-    style_doc(doc)
+    wide_table = bool(table_rows and len(table_rows[0]) >= 6)
+    style_doc(doc, landscape_mode=wide_table)
     language = "French edition" if source.stem.endswith("-fr") else "English edition"
     add_doc_title(doc, title.title(), f"{language} | Version 1.0 | Adapt to the hotel's approved policy and local requirements.")
     add_text_body_doc(doc, lines, table_rows)
@@ -244,7 +261,9 @@ def pdf_header_footer(canvas, doc, title: str) -> None:
 
 def pdf_table(headers: list[str], rows: list[list[str]], landscape_mode: bool = False) -> Table:
     usable = (landscape(A4)[0] if landscape_mode else A4[0]) - 30 * mm
-    col_widths = [usable / len(headers)] * len(headers)
+    weights = [max(1.0, min(2.0, len(clean_text(header)) / 9)) for header in headers]
+    weight_total = sum(weights)
+    col_widths = [usable * weight / weight_total for weight in weights]
     data = [[p(h, PDF_HEADER_CELL) for h in headers]] + [[p(cell, PDF_SMALL) for cell in row] for row in rows]
     table = Table(data, colWidths=col_widths, repeatRows=1)
     table.setStyle(TableStyle([
@@ -263,9 +282,19 @@ def pdf_table(headers: list[str], rows: list[list[str]], landscape_mode: bool = 
     return table
 
 
+def table_chunks(headers: list[str], rows: list[list[str]], max_columns: int = 6) -> list[tuple[list[str], list[list[str]]]]:
+    chunks: list[tuple[list[str], list[list[str]]]] = []
+    for start in range(0, len(headers), max_columns):
+        end = start + max_columns
+        chunks.append((headers[start:end], [row[start:end] for row in rows]))
+    return chunks
+
+
 def write_resource_pdf(source: Path, target: Path) -> None:
     title, lines, table_rows = parse_text_resource(source)
-    doc = SimpleDocTemplate(str(target), pagesize=A4, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
+    wide_table = bool(table_rows and len(table_rows[0]) >= 6)
+    page_size = landscape(A4) if wide_table else A4
+    doc = SimpleDocTemplate(str(target), pagesize=page_size, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
     story = [p("THE CONNECTED HOTEL", PDF_H2), p(title.title(), PDF_TITLE), p("Free educational resource. Adapt the contents to the hotel's approved policy, system configuration and local requirements.", PDF_BODY), Spacer(1, 4)]
     for line in lines:
         if not line:
@@ -278,7 +307,10 @@ def write_resource_pdf(source: Path, target: Path) -> None:
             story.append(p(line, PDF_BODY))
     if table_rows:
         story.append(Spacer(1, 5))
-        story.append(pdf_table(table_rows[0], table_rows[1:]))
+        for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(table_rows[0], table_rows[1:])):
+            if chunk_index:
+                story.append(p("Continuation of table", PDF_SMALL))
+            story.append(pdf_table(chunk_headers, chunk_rows, landscape_mode=wide_table))
     doc.build(story, onFirstPage=lambda c, d: pdf_header_footer(c, d, title), onLaterPages=lambda c, d: pdf_header_footer(c, d, title))
 
 
@@ -467,7 +499,7 @@ TOOLKIT["fr"] = {
 def add_toolkit_docx(lang: str, target: Path) -> None:
     data = TOOLKIT[lang]
     doc = Document()
-    style_doc(doc)
+    style_doc(doc, landscape_mode=True)
     add_doc_title(doc, data["title"], data["subtitle"])
     p_intro = doc.add_paragraph(data["intro"])
     p_intro.runs[0].font.color.rgb = RGBColor.from_string(MUTED)
@@ -482,7 +514,10 @@ def add_toolkit_docx(lang: str, target: Path) -> None:
             doc.add_heading(form_title, 2)
             add_doc_table(doc, [fields[i] for i in range(0, len(fields), 2)], [[fields[i + 1] if i + 1 < len(fields) else "" for i in range(0, len(fields), 2)]], [1.6] * ((len(fields) + 1) // 2))
             rows = [["" for _ in columns] for _ in range(7)]
-            add_doc_table(doc, columns, rows)
+            for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(columns, rows)):
+                if chunk_index:
+                    doc.add_paragraph("Continuation of entry table")
+                add_doc_table(doc, chunk_headers, chunk_rows, [1.55] * len(chunk_headers))
             manager_note = (
                 "Utilisation manager : completez le formulaire au point de controle prevu, indiquez le responsable et l'echeance, puis conservez-le selon la politique de l'etablissement."
                 if lang == "fr"
@@ -511,7 +546,10 @@ def add_toolkit_pdf(lang: str, target: Path) -> None:
             field_values = [fields[i + 1] if i + 1 < len(fields) else "" for i in range(0, len(fields), 2)]
             story.append(pdf_table(field_headers, [field_values], True))
             story.append(Spacer(1, 3))
-            story.append(pdf_table(columns, [["" for _ in columns] for _ in range(6)], True))
+            for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(columns, [["" for _ in columns] for _ in range(6)])):
+                if chunk_index:
+                    story.append(p("Continuation of entry table", PDF_SMALL))
+                story.append(pdf_table(chunk_headers, chunk_rows, True))
             story.append(p("Manager use: complete the form at the stated control point, record the owner and deadline, then retain it according to the property's policy.", PDF_SMALL))
             story.append(Spacer(1, 4))
     doc.build(story, onFirstPage=lambda c, d: pdf_header_footer(c, d, data["title"]), onLaterPages=lambda c, d: pdf_header_footer(c, d, data["title"]))

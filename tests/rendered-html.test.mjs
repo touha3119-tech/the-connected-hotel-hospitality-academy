@@ -161,6 +161,11 @@ test("server-renders the searchable bilingual resource library", async () => {
   assert.match(englishHtml, /hotel-operations-toolkit-en\.pdf/i);
   assert.match(englishHtml, /hotel-operations-toolkit-en\.docx/i);
   assert.match(englishHtml, /hotel-operations-toolkit-en\.xlsx/i);
+  assert.match(englishHtml, /Arrival and departure reports/i);
+  assert.match(englishHtml, /appendix-arrival-departure-reports-en\.pdf/i);
+  assert.match(englishHtml, /Hotel Operations Appendix Index/i);
+  const appendixCatalog = JSON.parse(await readFile(new URL("../app/lib/appendix-catalog.json", import.meta.url), "utf8"));
+  assert.equal(appendixCatalog.length, 112);
 
   const french = await render("/fr/resources");
   assert.equal(french.status, 200);
@@ -197,7 +202,7 @@ test("server-renders the academy-wide bilingual search page and index contract",
   const searchSource = await readFile(new URL("../app/components/academy-search.tsx", import.meta.url), "utf8");
   assert.match(searchSource, /SearchRecord/);
   assert.match(searchSource, /dictionary\[lang\]/);
-  assert.match(searchSource, /resourceData\.map/);
+  assert.match(searchSource, /allResourceData\.map/);
 });
 
 test("keeps one gold-only logo treatment across the academy shell", async () => {

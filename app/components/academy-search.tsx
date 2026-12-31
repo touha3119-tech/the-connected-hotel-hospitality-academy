@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import type { Lang } from "../lib/locale";
 import { dictionary } from "./hotel-dictionary";
-import { resourceData } from "./resource-library";
+import { allResourceData } from "./resource-library";
 
 type SearchRecord = {
   id: string;
@@ -43,15 +43,18 @@ function buildSearchRecords(lang: Lang): SearchRecord[] {
     keywords: { en: `${entry.category} hotel terminology`, fr: `${entry.category} terminologie hôtelière` },
     href: "/dictionary",
   }));
-  const resources = resourceData.map((resource) => ({
+  const resources = allResourceData.map((resource) => {
+    const downloadable = resource.download !== false;
+    const format = resource.formats?.[0] ?? "pdf";
+    return {
     id: `resource-${resource.id}`,
     kind: resource.type,
     title: resource.title,
     summary: resource.description,
     keywords: resource.department,
-    href: resource.download ? `/resources/${resource.href.split("/resources/")[1]}${lang}.txt` : resource.href,
-    download: resource.download,
-  }));
+    href: downloadable ? `${resource.href}${lang}.${format}` : resource.href,
+    download: downloadable,
+  }; });
   return [...courseRecords, ...toolRecords, ...dictionaryRecords, ...resources];
 }
 
