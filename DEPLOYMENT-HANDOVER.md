@@ -4,15 +4,15 @@
 
 - Project: **The Connected Hotel – Hospitality Academy**
 - Frozen brand: **Option A — transparent gold-only monogram**
-- Current release commit: `2e7ade48722c69ace1b596c9b2d446be8b2e3ce7`
-- Current hosted preview: https://the-connected-hotel-hospitality-academy.creamypistachio4.chatgpt.site
+- Current release commit: `0145f5ec017c4b36ae34331eef411d482416da28`
+- Current production URL: https://the-connected-hotel-hospitality-academy.touha3119.workers.dev
 - Required Node.js version: `22.13.0` or newer
 - Languages: English `/en` and French `/fr`
 - Access model: free, anonymous-compatible, no advertising and no mandatory registration
 
 ## Repository status
 
-The working checkout is currently connected to the Sites source mirror. A GitHub repository has not yet been created or connected. The owner must complete that external account step before Cloudflare can build from GitHub.
+The GitHub repository is connected and Cloudflare Workers Builds is deploying the `main` branch automatically.
 
 Recommended repository name:
 
@@ -34,16 +34,13 @@ Recommended production branch: `main`.
 
 ## GitHub setup
 
-1. Create the repository with the recommended name.
-2. Push this checkout, including the current release commit, to the repository's `main` branch.
-3. Keep the repository source and the foundation package together so the decision log and progress register remain versioned with the application.
-4. Protect `main` after the first successful deployment. Require the quality workflow before merging pull requests.
+1. Keep the repository source and the foundation package together so the decision log and progress register remain versioned with the application.
+2. Protect `main` after the first successful deployment. Require the quality workflow before merging pull requests.
 
-Example commands after the owner has created the GitHub repository:
+The connected repository is:
 
 ```bash
-git remote add origin https://github.com/<OWNER>/the-connected-hotel-hospitality-academy.git
-git push -u origin main
+https://github.com/touha3119-tech/the-connected-hotel-hospitality-academy
 ```
 
 Do not place credentials in the repository, workflow file or `.env` files committed to Git.
@@ -56,7 +53,7 @@ Configure the connected project as follows:
 
 | Setting | Value |
 |---|---|
-| Source | The GitHub repository above |
+| Source | `touha3119-tech/the-connected-hotel-hospitality-academy` |
 | Production branch | `main` |
 | Root directory | `/` |
 | Install command | `npm ci` |
@@ -89,16 +86,16 @@ Before the first external launch, confirm:
 - [x] the final gold-only logo is visible without a white background;
 - [x] navigation and language switching are present;
 - [x] downloadable resources are linked from the resource library;
-- [ ] GitHub repository created and connected;
-- [ ] Cloudflare preview deployment verified;
-- [ ] responsive review at owner-approved desktop, tablet and mobile widths;
+- [x] GitHub repository created and connected;
+- [x] Cloudflare production deployment verified;
+- [x] responsive review at owner-approved desktop, tablet and mobile widths;
 - [ ] accessibility review completed;
 - [ ] rollback path tested;
 - [ ] owner gives explicit external-launch approval.
 
 ## Important hosting note
 
-The current `chatgpt.site` deployment is the validated review deployment. It is not a substitute for the requested GitHub/Cloudflare ownership handover. Keep it available until the external Cloudflare deployment has passed the release validation gate.
+The `chatgpt.site` deployment is retained only as a historical review address. The official public address is the Cloudflare Workers URL listed above.
 
 ## Official references
 
@@ -106,3 +103,4 @@ The current `chatgpt.site` deployment is the validated review deployment. It is 
 - Cloudflare GitHub integration: https://developers.cloudflare.com/pages/configuration/git-integration/github-integration/
 - Cloudflare build configuration: https://developers.cloudflare.com/pages/configuration/build-configuration/
 - Cloudflare Git integration guide: https://developers.cloudflare.com/pages/get-started/git-integration/
+

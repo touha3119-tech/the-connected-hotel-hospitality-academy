@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(
-    "https://the-connected-hotel-hospitality-academy.creamypistachio4.chatgpt.site",
+    "https://the-connected-hotel-hospitality-academy.touha3119.workers.dev",
   ),
   title: {
     default: "The Connected Hotel | Hospitality Academy",
@@ -49,3 +49,4 @@ export default function RootLayout({
     </html>
   );
 }
+

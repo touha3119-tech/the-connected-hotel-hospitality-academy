@@ -4,7 +4,7 @@ The current working website for the free bilingual hospitality academy,
 running on [vinext](https://github.com/cloudflare/vinext) with optional
 Cloudflare D1 and Drizzle support retained for future expansion.
 
-Live site: <https://the-connected-hotel-hospitality-academy.creamypistachio4.chatgpt.site>
+Live site: <https://the-connected-hotel-hospitality-academy.touha3119.workers.dev>
 
 The current release includes nine complete bilingual course families, learning
 paths, detailed lesson articles with visual guides, local progress, interactive
