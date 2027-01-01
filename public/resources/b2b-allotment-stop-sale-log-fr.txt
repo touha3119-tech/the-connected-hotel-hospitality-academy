@@ -5,13 +5,4 @@ Partenaire / produit / type chambre :
 Date séjour | Chambres contractées | Réservées | Pickup % | Restant | Date release | Statut | Responsable
 
 Fiche stop sale :
-Date et heure d’envoi :
-Chambre / tarif / plan repas / marché exacts :
-Dates réservation ou séjour :
-Motif et preuves demande :
-Dossiers confirmés contrôlés par :
-Heure d’effet et fuseau :
-Partenaire / plateforme informé :
-Accusé ou preuve :
-Autorité et date de réouverture :
-Contrôle après action :
+Date et heure d’envoi | Chambre / tarif / plan repas / marché exacts | Dates réservation ou séjour | Motif et preuves demande | Partenaire / plateforme informé | Heure d’effet | Autorité et date de réouverture | Contrôle après action

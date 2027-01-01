@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+import os
 import re
 from pathlib import Path
 from typing import Iterable
+from uuid import uuid4
 
 from docx import Document
 from docx.enum.section import WD_ORIENT, WD_SECTION
-from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_TABLE_ALIGNMENT
+from docx.enum.table import WD_CELL_VERTICAL_ALIGNMENT, WD_ROW_HEIGHT_RULE, WD_TABLE_ALIGNMENT
 from docx.enum.text import WD_ALIGN_PARAGRAPH
 from docx.oxml import OxmlElement
 from docx.oxml.ns import qn
@@ -36,6 +38,14 @@ IVORY = "FAF7F0"
 INK = "142235"
 MUTED = "526273"
 LINE = "D8D5CE"
+
+
+def _temporary_output_path(target: Path) -> Path:
+    return target.with_name(f".{target.stem}.{uuid4().hex}{target.suffix}")
+
+
+def _finalize_output(temp: Path, target: Path) -> None:
+    os.replace(temp, target)
 
 
 def clean_text(value: str) -> str:
@@ -141,12 +151,34 @@ def add_doc_title(doc: Document, title: str, subtitle: str) -> None:
     p.runs[0].font.color.rgb = RGBColor.from_string(MUTED)
 
 
-def add_doc_table(doc: Document, headers: list[str], rows: list[list[str]], widths: list[float] | None = None) -> None:
+def _fit_widths(widths: list[float] | None, available_inches: float) -> list[float] | None:
+    if not widths:
+        return widths
+    total = sum(widths)
+    if total <= available_inches:
+        return widths
+    scale = available_inches / total
+    return [round(width * scale, 3) for width in widths]
+
+
+def _set_row_min_height(row, height_inches: float) -> None:
+    row.height = Inches(height_inches)
+    row.height_rule = WD_ROW_HEIGHT_RULE.AT_LEAST
+    tr_pr = row._tr.get_or_add_trPr()
+    cant_split = tr_pr.find(qn("w:cantSplit"))
+    if cant_split is None:
+        tr_pr.append(OxmlElement("w:cantSplit"))
+
+
+def add_doc_table(doc: Document, headers: list[str], rows: list[list[str]], widths: list[float] | None = None, row_height: float = 0.34) -> None:
     table = doc.add_table(rows=1, cols=len(headers))
     table.alignment = WD_TABLE_ALIGNMENT.CENTER
     table.style = "Table Grid"
     table.autofit = False
+    available_inches = doc.sections[0].page_width.inches - doc.sections[0].left_margin.inches - doc.sections[0].right_margin.inches
+    widths = _fit_widths(widths, available_inches)
     hdr = table.rows[0].cells
+    _set_row_min_height(table.rows[0], 0.34)
     header_properties = hdr[0]._tc.get_or_add_tcPr()
     header_repeat = OxmlElement("w:tblHeader")
     header_repeat.set(qn("w:val"), "true")
@@ -158,11 +190,12 @@ def add_doc_table(doc: Document, headers: list[str], rows: list[list[str]], widt
         hdr[i].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.CENTER
         for run in hdr[i].paragraphs[0].runs:
             run.font.name = "Times New Roman"
-            run.font.size = Pt(8.5)
+            run.font.size = Pt(max(6.6, 8.5 - max(0, len(headers) - 8) * 0.35))
             run.font.bold = True
             run.font.color.rgb = RGBColor(255, 255, 255)
     for row_index, row in enumerate(rows):
         cells = table.add_row().cells
+        _set_row_min_height(table.rows[-1], row_height)
         for i in range(len(headers)):
             cells[i].text = clean_text(row[i] if i < len(row) else "")
             if row_index % 2 == 1:
@@ -171,7 +204,7 @@ def add_doc_table(doc: Document, headers: list[str], rows: list[list[str]], widt
             cells[i].vertical_alignment = WD_CELL_VERTICAL_ALIGNMENT.TOP
             for run in cells[i].paragraphs[0].runs:
                 run.font.name = "Times New Roman"
-                run.font.size = Pt(8.2)
+                run.font.size = Pt(max(6.4, 8.2 - max(0, len(headers) - 8) * 0.35))
                 run.font.color.rgb = RGBColor.from_string(INK)
     if widths:
         for row in table.rows:
@@ -180,55 +213,132 @@ def add_doc_table(doc: Document, headers: list[str], rows: list[list[str]], widt
     doc.add_paragraph().paragraph_format.space_after = Pt(1)
 
 
-def parse_text_resource(path: Path) -> tuple[str, list[str], list[list[str]] | None]:
+def _pipe_parts(line: str) -> list[str]:
+    parts = [clean_text(part) for part in line.strip().strip("|").split("|")]
+    return parts if len(parts) >= 3 else []
+
+
+def _is_table_header(line: str) -> bool:
+    if "|" not in line:
+        return False
+    lower = line.lower()
+    if lower.startswith("version ") or "educational template" in lower or "modèle pédagogique" in lower:
+        return False
+    return len(_pipe_parts(line)) >= 3
+
+
+def _is_table_separator(line: str) -> bool:
+    parts = [part.strip().replace("-", "") for part in line.strip().strip("|").split("|")]
+    return len(parts) >= 3 and all(not part for part in parts)
+
+
+def _blank_table_rows(headers: list[str], count: int = 15) -> list[list[str]]:
+    return [["" for _ in headers] for _ in range(count)]
+
+
+def parse_text_resource(path: Path) -> tuple[str, list[dict]]:
     raw_lines = [clean_text(line) for line in path.read_text(encoding="utf-8").splitlines()]
     while raw_lines and not raw_lines[0]:
         raw_lines.pop(0)
     title = raw_lines[0] if raw_lines else path.stem
-    lines = raw_lines[1:]
-    table_rows: list[list[str]] | None = None
-    for idx, line in enumerate(lines):
-        if "|" in line and idx + 1 < len(lines) and "|" in lines[idx + 1] and set(lines[idx + 1].replace("|", "").replace("-", "").strip()) == set():
-            headers = [clean_text(part) for part in line.split("|")]
-            rows: list[list[str]] = []
-            cursor = idx + 2
-            while cursor < len(lines) and "|" in lines[cursor]:
-                rows.append([clean_text(part) for part in lines[cursor].split("|")])
-                cursor += 1
-            table_rows = [headers] + rows
-            lines = lines[:idx] + lines[cursor:]
-            break
-    return title, lines, table_rows
+    blocks: list[dict] = []
+    paragraph_lines: list[str] = []
 
+    def flush_paragraphs() -> None:
+        nonlocal paragraph_lines
+        if paragraph_lines:
+            blocks.append({"type": "text", "lines": paragraph_lines})
+            paragraph_lines = []
 
-def add_text_body_doc(doc: Document, lines: Iterable[str], table_rows: list[list[str]] | None) -> None:
-    for line in lines:
-        if not line:
-            doc.add_paragraph()
+    cursor = 1
+    while cursor < len(raw_lines):
+        line = raw_lines[cursor]
+        if not _is_table_header(line):
+            paragraph_lines.append(line)
+            cursor += 1
             continue
-        if line.startswith("[ ]") or line.startswith("- "):
-            p = doc.add_paragraph(style="List Bullet")
-            p.add_run(line.replace("[ ]", "[ ]", 1))
-        elif line.isupper() or line.endswith(":"):
-            doc.add_heading(line.rstrip(":"), 2)
-        else:
-            doc.add_paragraph(line)
-    if table_rows:
-        for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(table_rows[0], table_rows[1:])):
-            if chunk_index:
-                doc.add_paragraph("Continuation of table")
-            add_doc_table(doc, chunk_headers, chunk_rows, [1.55] * len(chunk_headers))
+        flush_paragraphs()
+        headers = _pipe_parts(line)
+        rows: list[list[str]] = []
+        cursor += 1
+        while cursor < len(raw_lines):
+            candidate = raw_lines[cursor]
+            if not candidate:
+                break
+            if _is_table_separator(candidate):
+                cursor += 1
+                continue
+            if "|" not in candidate:
+                break
+            parts = [clean_text(part) for part in candidate.strip().strip("|").split("|")]
+            if len(parts) < 2:
+                break
+            rows.append((parts + [""] * len(headers))[: len(headers)])
+            cursor += 1
+        if len(rows) < 15:
+            rows.extend(_blank_table_rows(headers, 15 - len(rows)))
+        blocks.append({"type": "table", "headers": headers, "rows": rows})
+        if cursor < len(raw_lines) and not raw_lines[cursor]:
+            cursor += 1
+    flush_paragraphs()
+    return title, blocks
+
+
+def _add_doc_text_line(doc: Document, line: str) -> None:
+    if not line:
+        doc.add_paragraph()
+    elif line.startswith("[ ]") or line.startswith("- "):
+        p = doc.add_paragraph(style="List Bullet")
+        p.add_run(line)
+    elif line.isupper() or line.endswith(":"):
+        doc.add_heading(line.rstrip(":"), 2)
+    else:
+        doc.add_paragraph(line)
+
+
+def add_text_body_doc(doc: Document, blocks: Iterable[dict]) -> None:
+    for block in blocks:
+        if block["type"] == "text":
+            for line in block["lines"]:
+                _add_doc_text_line(doc, line)
+            continue
+        headers = block["headers"]
+        rows = block["rows"]
+        add_doc_table(doc, headers, rows, [1.55] * len(headers), row_height=0.42)
+
+
+def add_signature_block_docx(doc: Document, lang: str) -> None:
+    doc.add_heading("Completion and approval" if lang == "en" else "Clôture et validation", 2)
+    headers = (
+        ["Staff / preparer name and signature", "Date", "Manager / reviewer name and signature", "Date"]
+        if lang == "en"
+        else ["Nom et signature du collaborateur", "Date", "Nom et signature du manager", "Date"]
+    )
+    add_doc_table(doc, headers, [["", "", "", ""]], [2.7, 1.0, 2.7, 1.0], row_height=0.62)
+
+
+def add_signature_block_pdf(story: list, lang: str) -> None:
+    headers = (
+        ["Staff / preparer name and signature", "Date", "Manager / reviewer name and signature", "Date"]
+        if lang == "en"
+        else ["Nom et signature du collaborateur", "Date", "Nom et signature du manager", "Date"]
+    )
+    story.append(p("Completion and approval" if lang == "en" else "Clôture et validation", PDF_H2))
+    story.append(pdf_table(headers, [["\u00a0", "\u00a0", "\u00a0", "\u00a0"]], True, data_row_height=36))
 
 
 def write_resource_docx(source: Path, target: Path) -> None:
-    title, lines, table_rows = parse_text_resource(source)
+    title, blocks = parse_text_resource(source)
     doc = Document()
-    wide_table = bool(table_rows and len(table_rows[0]) >= 6)
+    wide_table = any(block["type"] == "table" and len(block["headers"]) >= 5 for block in blocks)
     style_doc(doc, landscape_mode=wide_table)
     language = "French edition" if source.stem.endswith("-fr") else "English edition"
     add_doc_title(doc, title.title(), f"{language} | Version 1.0 | Adapt to the hotel's approved policy and local requirements.")
-    add_text_body_doc(doc, lines, table_rows)
-    doc.save(target)
+    add_text_body_doc(doc, blocks)
+    add_signature_block_docx(doc, "fr" if source.stem.endswith("-fr") else "en")
+    temp = _temporary_output_path(target)
+    doc.save(temp.as_posix())
+    _finalize_output(temp, target)
 
 
 PDF_STYLES = getSampleStyleSheet()
@@ -259,13 +369,17 @@ def pdf_header_footer(canvas, doc, title: str) -> None:
     canvas.restoreState()
 
 
-def pdf_table(headers: list[str], rows: list[list[str]], landscape_mode: bool = False) -> Table:
+def pdf_table(headers: list[str], rows: list[list[str]], landscape_mode: bool = False, data_row_height: float | None = None) -> Table:
     usable = (landscape(A4)[0] if landscape_mode else A4[0]) - 30 * mm
     weights = [max(1.0, min(2.0, len(clean_text(header)) / 9)) for header in headers]
     weight_total = sum(weights)
     col_widths = [usable * weight / weight_total for weight in weights]
-    data = [[p(h, PDF_HEADER_CELL) for h in headers]] + [[p(cell, PDF_SMALL) for cell in row] for row in rows]
-    table = Table(data, colWidths=col_widths, repeatRows=1)
+    font_size = max(6.2, 7.7 - max(0, len(headers) - 8) * 0.3)
+    cell_style = ParagraphStyle(f"ToolkitCell{len(headers)}", parent=PDF_SMALL, fontSize=font_size, leading=max(7.4, font_size + 1.5))
+    header_style = ParagraphStyle(f"ToolkitHeader{len(headers)}", parent=PDF_HEADER_CELL, fontSize=font_size, leading=max(7.4, font_size + 1.5))
+    data = [[p(h, header_style) for h in headers]] + [[p(cell or "\u00a0", cell_style) for cell in row] for row in rows]
+    row_heights = [max(22, font_size * 2.7)] + ([data_row_height] * len(rows) if data_row_height else [None] * len(rows))
+    table = Table(data, colWidths=col_widths, rowHeights=row_heights, repeatRows=1)
     table.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#" + NAVY)),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
@@ -283,35 +397,36 @@ def pdf_table(headers: list[str], rows: list[list[str]], landscape_mode: bool = 
 
 
 def table_chunks(headers: list[str], rows: list[list[str]], max_columns: int = 6) -> list[tuple[list[str], list[list[str]]]]:
-    chunks: list[tuple[list[str], list[list[str]]]] = []
-    for start in range(0, len(headers), max_columns):
-        end = start + max_columns
-        chunks.append((headers[start:end], [row[start:end] for row in rows]))
-    return chunks
+    # Keep the full table together horizontally. Splitting columns created
+    # confusing continuation fragments. Rows can continue naturally onto new
+    # pages while the header repeats.
+    return [(headers, rows)]
 
 
 def write_resource_pdf(source: Path, target: Path) -> None:
-    title, lines, table_rows = parse_text_resource(source)
-    wide_table = bool(table_rows and len(table_rows[0]) >= 6)
+    title, blocks = parse_text_resource(source)
+    wide_table = any(block["type"] == "table" and len(block["headers"]) >= 5 for block in blocks)
     page_size = landscape(A4) if wide_table else A4
-    doc = SimpleDocTemplate(str(target), pagesize=page_size, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
+    temp = _temporary_output_path(target)
+    doc = SimpleDocTemplate(temp.as_posix(), pagesize=page_size, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
     story = [p("THE CONNECTED HOTEL", PDF_H2), p(title.title(), PDF_TITLE), p("Free educational resource. Adapt the contents to the hotel's approved policy, system configuration and local requirements.", PDF_BODY), Spacer(1, 4)]
-    for line in lines:
-        if not line:
-            story.append(Spacer(1, 3))
-        elif line.startswith("[ ]") or line.startswith("- "):
-            story.append(p(line, PDF_BODY))
-        elif line.isupper() or line.endswith(":"):
-            story.append(p(line.rstrip(":"), PDF_H2))
-        else:
-            story.append(p(line, PDF_BODY))
-    if table_rows:
+    for block in blocks:
+        if block["type"] == "text":
+            for line in block["lines"]:
+                if not line:
+                    story.append(Spacer(1, 3))
+                elif line.startswith("[ ]") or line.startswith("- "):
+                    story.append(p(line, PDF_BODY))
+                elif line.isupper() or line.endswith(":"):
+                    story.append(p(line.rstrip(":"), PDF_H2))
+                else:
+                    story.append(p(line, PDF_BODY))
+            continue
         story.append(Spacer(1, 5))
-        for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(table_rows[0], table_rows[1:])):
-            if chunk_index:
-                story.append(p("Continuation of table", PDF_SMALL))
-            story.append(pdf_table(chunk_headers, chunk_rows, landscape_mode=wide_table))
+        story.append(pdf_table(block["headers"], block["rows"], landscape_mode=wide_table, data_row_height=28))
+    add_signature_block_pdf(story, "fr" if source.stem.endswith("-fr") else "en")
     doc.build(story, onFirstPage=lambda c, d: pdf_header_footer(c, d, title), onLaterPages=lambda c, d: pdf_header_footer(c, d, title))
+    _finalize_output(temp, target)
 
 
 TOOLKIT = {
@@ -513,11 +628,8 @@ def add_toolkit_docx(lang: str, target: Path) -> None:
         for form_title, fields, columns in department["forms"]:
             doc.add_heading(form_title, 2)
             add_doc_table(doc, [fields[i] for i in range(0, len(fields), 2)], [[fields[i + 1] if i + 1 < len(fields) else "" for i in range(0, len(fields), 2)]], [1.6] * ((len(fields) + 1) // 2))
-            rows = [["" for _ in columns] for _ in range(7)]
-            for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(columns, rows)):
-                if chunk_index:
-                    doc.add_paragraph("Continuation of entry table")
-                add_doc_table(doc, chunk_headers, chunk_rows, [1.55] * len(chunk_headers))
+            rows = [["" for _ in columns] for _ in range(16)]
+            add_doc_table(doc, columns, rows, [1.55] * len(columns), row_height=0.42)
             manager_note = (
                 "Utilisation manager : completez le formulaire au point de controle prevu, indiquez le responsable et l'echeance, puis conservez-le selon la politique de l'etablissement."
                 if lang == "fr"
@@ -526,13 +638,17 @@ def add_toolkit_docx(lang: str, target: Path) -> None:
             note = doc.add_paragraph(manager_note)
             note.runs[0].font.italic = True
             note.runs[0].font.color.rgb = RGBColor.from_string(MUTED)
-    doc.save(target)
+            add_signature_block_docx(doc, lang)
+    temp = _temporary_output_path(target)
+    doc.save(temp.as_posix())
+    _finalize_output(temp, target)
 
 
 def add_toolkit_pdf(lang: str, target: Path) -> None:
     data = TOOLKIT[lang]
     page_size = landscape(A4)
-    doc = SimpleDocTemplate(str(target), pagesize=page_size, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
+    temp = _temporary_output_path(target)
+    doc = SimpleDocTemplate(temp.as_posix(), pagesize=page_size, rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
     story = [p("THE CONNECTED HOTEL", PDF_H2), p(data["title"], PDF_TITLE), p(data["subtitle"], PDF_BODY), p(data["intro"], PDF_BODY), Spacer(1, 4), p(data["contents"], PDF_H1)]
     for department in data["departments"]:
         story.append(p(department["name"], PDF_BODY))
@@ -546,13 +662,12 @@ def add_toolkit_pdf(lang: str, target: Path) -> None:
             field_values = [fields[i + 1] if i + 1 < len(fields) else "" for i in range(0, len(fields), 2)]
             story.append(pdf_table(field_headers, [field_values], True))
             story.append(Spacer(1, 3))
-            for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(columns, [["" for _ in columns] for _ in range(6)])):
-                if chunk_index:
-                    story.append(p("Continuation of entry table", PDF_SMALL))
-                story.append(pdf_table(chunk_headers, chunk_rows, True))
+            story.append(pdf_table(columns, [["" for _ in columns] for _ in range(16)], True, data_row_height=30))
             story.append(p("Manager use: complete the form at the stated control point, record the owner and deadline, then retain it according to the property's policy.", PDF_SMALL))
+            add_signature_block_pdf(story, lang)
             story.append(Spacer(1, 4))
     doc.build(story, onFirstPage=lambda c, d: pdf_header_footer(c, d, data["title"]), onLaterPages=lambda c, d: pdf_header_footer(c, d, data["title"]))
+    _finalize_output(temp, target)
 
 
 def main() -> None:

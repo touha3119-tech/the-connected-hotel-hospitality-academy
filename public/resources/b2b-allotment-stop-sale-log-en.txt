@@ -5,13 +5,4 @@ Partner / product / room type:
 Stay date | Contracted rooms | Booked rooms | Pickup % | Remaining | Release date | Status | Owner
 
 Stop-sale record:
-Date and time issued:
-Exact room / rate / meal plan / market:
-Booking or stay dates:
-Reason and demand evidence:
-Existing confirmed bookings checked by:
-Effective time and time zone:
-Partner / platform notified:
-Acknowledgement or evidence:
-Reopen authority and date:
-Post-action check:
+Date and time issued | Exact room / rate / meal plan / market | Booking or stay dates | Reason and demand evidence | Partner / platform notified | Effective time | Reopen authority and date | Post-action check

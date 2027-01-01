@@ -21,6 +21,10 @@ from build_resource_assets import (
     PDF_TITLE,
     add_doc_table,
     add_doc_title,
+    add_signature_block_docx,
+    add_signature_block_pdf,
+    _finalize_output,
+    _temporary_output_path,
     clean_text,
     p,
     pdf_header_footer,
@@ -240,11 +244,8 @@ def build_docx(item: dict, lang: str, target: Path) -> None:
     metadata_headers = ["Date" if lang == "en" else "Date", "Prepared by" if lang == "en" else "Préparé par", "Reviewed by" if lang == "en" else "Revu par", "Version"]
     add_doc_table(doc, metadata_headers, [["", "", "", "1.0"]], [2.35, 2.35, 2.35, 2.35])
     doc.add_heading("Operational entry table" if lang == "en" else "Tableau de saisie opérationnelle", 1)
-    blank_rows = [["" for _ in columns] for _ in range(8)]
-    for chunk_index, (chunk_headers, chunk_rows) in enumerate(table_chunks(columns, blank_rows)):
-        if chunk_index:
-            doc.add_paragraph("Continuation of entry table" if lang == "en" else "Suite du tableau de saisie")
-        add_doc_table(doc, chunk_headers, chunk_rows, [1.55] * len(chunk_headers))
+    blank_rows = [["" for _ in columns] for _ in range(16)]
+    add_doc_table(doc, columns, blank_rows, [1.55] * len(columns), row_height=0.42)
     note = (
         "Manager note: confirm the evidence, owner, deadline and closure before filing. This template is educational and must be adapted to local law, hotel policy and system permissions."
         if lang == "en"
@@ -253,7 +254,10 @@ def build_docx(item: dict, lang: str, target: Path) -> None:
     p_note = doc.add_paragraph(note)
     p_note.runs[0].font.italic = True
     p_note.runs[0].font.color.rgb = RGBColor.from_string(MUTED)
-    doc.save(target)
+    add_signature_block_docx(doc, lang)
+    temp = _temporary_output_path(target)
+    doc.save(temp.as_posix())
+    _finalize_output(temp, target)
 
 
 def build_pdf(item: dict, lang: str, target: Path) -> None:
@@ -262,7 +266,8 @@ def build_pdf(item: dict, lang: str, target: Path) -> None:
     department_name = department[lang]
     course = department[f"course_{lang}"]
     columns = TEMPLATE_COLUMNS[item["template"]][0 if lang == "en" else 1]
-    doc = SimpleDocTemplate(str(target), pagesize=landscape(A4), rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
+    temp = _temporary_output_path(target)
+    doc = SimpleDocTemplate(temp.as_posix(), pagesize=landscape(A4), rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
     intro = (
         "Use one line per operational record. Add evidence, owner, deadline and closure; adapt the template to approved local policy."
         if lang == "en"
@@ -272,11 +277,12 @@ def build_pdf(item: dict, lang: str, target: Path) -> None:
     meta_headers = ["Date", "Prepared by" if lang == "en" else "Préparé par", "Reviewed by" if lang == "en" else "Revu par", "Version"]
     story.append(pdf_table(meta_headers, [["", "", "", "1.0"]], True))
     story.append(Spacer(1, 5))
-    for chunk_headers, chunk_rows in table_chunks(columns, [["" for _ in columns] for _ in range(8)]):
-        story.append(pdf_table(chunk_headers, chunk_rows, True))
-        story.append(Spacer(1, 4))
+    story.append(pdf_table(columns, [["" for _ in columns] for _ in range(16)], True, data_row_height=30))
+    story.append(Spacer(1, 4))
     story.append(p("Manager note: confirm evidence, owner, deadline and closure before filing. Adapt this educational template to local law, hotel policy and system permissions." if lang == "en" else "Note manager : confirmez la preuve, le responsable, l'échéance et la clôture avant archivage. Adaptez ce modèle pédagogique au droit local, à la politique de l'hôtel et aux droits système.", PDF_SMALL))
+    add_signature_block_pdf(story, lang)
     doc.build(story, onFirstPage=lambda c, d: pdf_header_footer(c, d, title), onLaterPages=lambda c, d: pdf_header_footer(c, d, title))
+    _finalize_output(temp, target)
 
 
 def build_index(lang: str, catalog: list[dict], target_docx: Path, target_pdf: Path) -> None:
@@ -292,11 +298,15 @@ def build_index(lang: str, catalog: list[dict], target_docx: Path, target_pdf: P
     add_doc_title(doc, "Hotel Operations Appendix Index" if lang == "en" else "Index des annexes opérations hôtelières", "112 individual bilingual appendix downloads | Version 1.0")
     doc.add_paragraph("This index lists every individual form, report, checklist, worksheet and tracker available from the academy resource library." if lang == "en" else "Cet index liste chaque formulaire, rapport, checklist, fiche et tableau de suivi disponible dans la bibliothèque de ressources de l'académie.")
     add_doc_table(doc, headers, rows, [0.5, 2.25, 4.6, 1.15, 1.3])
-    doc.save(target_docx)
+    temp_docx = _temporary_output_path(target_docx)
+    doc.save(temp_docx.as_posix())
+    _finalize_output(temp_docx, target_docx)
 
-    pdf = SimpleDocTemplate(str(target_pdf), pagesize=landscape(A4), rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
+    temp_pdf = _temporary_output_path(target_pdf)
+    pdf = SimpleDocTemplate(temp_pdf.as_posix(), pagesize=landscape(A4), rightMargin=15 * mm, leftMargin=15 * mm, topMargin=17 * mm, bottomMargin=15 * mm)
     story = [p("THE CONNECTED HOTEL", PDF_H2), p("Hotel Operations Appendix Index" if lang == "en" else "Index des annexes opérations hôtelières", PDF_TITLE), p("112 individual bilingual appendix downloads | Version 1.0", PDF_BODY), pdf_table(headers, rows, True)]
     pdf.build(story, onFirstPage=lambda c, d: pdf_header_footer(c, d, "Appendix Index"), onLaterPages=lambda c, d: pdf_header_footer(c, d, "Appendix Index"))
+    _finalize_output(temp_pdf, target_pdf)
 
 
 def main() -> None:
